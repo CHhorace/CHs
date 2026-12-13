@@ -11,9 +11,9 @@
 #include<cmath>
 #include<algorithm>
 namespace detail{
-inline int GCD(int sa,int sb){
-	int a=std::abs(std::max(sa,sb));
-	int b=std::abs(std::min(sa,sb));
+inline long long GCD(long long sa,long long sb){
+	long long a=std::abs(std::max(sa,sb));
+	long long b=std::abs(std::min(sa,sb));
 	while(b){
 		int c=a%b;
 		a=b;
@@ -25,16 +25,16 @@ inline int GCD(int sa,int sb){
 namespace math{
 class fraction{
 	public:
-	int numerator;
-	int denominator;
-	fraction(int a,int b):numerator(a),denominator(b){
+	long long numerator;
+	long long denominator;
+	fraction(long long a,long long b):numerator(a),denominator(b){
 		if(denominator==0){
-			throw std::runtime_error("分母不能为0");
+			throw std::runtime_error("denominator can`t be 0");
 		}
 		simplify();
 	}
 	void simplify(){
-    	int n=detail::GCD(numerator,denominator);
+    	long long n=detail::GCD(numerator,denominator);
     	numerator/=n;
     	denominator/=n;
     	if(denominator<0){
@@ -43,7 +43,7 @@ class fraction{
 	    }
 	}
 	double decimal()const{
-    	return numerator/(double)denominator;
+    	return numerator/(long double)denominator;
 	}
 	fraction& operator+=(const fraction& rhs);
 	fraction& operator-=(const fraction& rhs);
@@ -54,24 +54,24 @@ class fraction{
 	~fraction()=default;
 };
 inline fraction operator+(const fraction& lhs, const fraction& rhs) {
-    int n=lhs.numerator*rhs.denominator+rhs.numerator*lhs.denominator;
-    int d=lhs.denominator*rhs.denominator;
+    long long n=lhs.numerator*rhs.denominator+rhs.numerator*lhs.denominator;
+    long long d=lhs.denominator*rhs.denominator;
     return fraction(n,d);
 }
 inline fraction operator-(const fraction& lhs, const fraction& rhs) {
-    int n=lhs.numerator*rhs.denominator-rhs.numerator*lhs.denominator;
-    int d=lhs.denominator*rhs.denominator;
+    long long n=lhs.numerator*rhs.denominator-rhs.numerator*lhs.denominator;
+    long long d=lhs.denominator*rhs.denominator;
     return fraction(n,d);
 }
 inline fraction operator*(const fraction& lhs, const fraction& rhs) {
-    int n=lhs.numerator*rhs.numerator;
-    int d=lhs.denominator*rhs.denominator;
+    long long n=lhs.numerator*rhs.numerator;
+    long long d=lhs.denominator*rhs.denominator;
     return fraction(n,d);
 }
 inline fraction operator/(const fraction& lhs, const fraction& rhs) {
 	if(rhs.numerator==0)throw std::runtime_error("division by zero fraction");
-    int n=lhs.numerator*rhs.denominator;
-    int d=lhs.denominator*rhs.numerator;
+    long long n=lhs.numerator*rhs.denominator;
+    long long d=lhs.denominator*rhs.numerator;
     return fraction(n,d);
 }
 inline fraction& fraction::operator+=(const fraction& rhs) {
