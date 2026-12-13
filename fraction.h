@@ -15,7 +15,7 @@ inline long long GCD(long long sa,long long sb){
 	long long a=std::abs(std::max(sa,sb));
 	long long b=std::abs(std::min(sa,sb));
 	while(b){
-		int c=a%b;
+		long long c=a%b;
 		a=b;
 		b=c;
 	}
@@ -123,6 +123,9 @@ inline bool operator<=(const fraction& a,const fraction& b){
 }
 inline bool operator>=(const fraction& a,const fraction& b){
     return !(a.numerator*b.denominator<b.numerator*a.denominator);
+}
+inline bool operator!=(const fraction& a,const fraction& b){
+	return !(a==b);
 }
 inline std::ostream& operator<<(std::ostream& os,const fraction& f){
     os<<f.numerator;
